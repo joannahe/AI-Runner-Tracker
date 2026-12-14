@@ -61,7 +61,7 @@ Open [dashboard/index.html](dashboard/index.html) to switch among the fictional 
 
 ### Optional: try the DOSI semantic model
 
-Install [DOSI CLI 0.2.2](https://dosi.datus.ai/install/) if you want to validate or query the semantic model. The DuckDB ontology, semantic model, and mapping are separate files under `subject/`; the optional StarRocks project has its own three-file bundle. After building the fictional database above, validate the mapping and run its fixture checks:
+Install [DOSI CLI 0.2.3](https://dosi.datus.ai/install/) if you want to validate or query the semantic model. The DuckDB ontology, semantic model, and mapping are separate files under `subject/`; the optional StarRocks project has its own three-file bundle. After building the fictional database above, validate the mapping and run its fixture checks:
 
 ```sh
 dosi --version
