@@ -60,7 +60,7 @@ python3 -m venv .venv
 
 ### 可选：试用 DOSI 语义模型
 
-如需验证或查询语义模型，请安装 [DOSI CLI 0.2.2](https://dosi.datus.ai/install/)。DuckDB 本体、语义模型和映射分别存放在 `subject/` 下；可选的 StarRocks 版本位于独立项目目录。构建上述虚构数据库后：
+如需验证或查询语义模型，请安装 [DOSI CLI 0.2.3](https://dosi.datus.ai/install/)。DuckDB 本体、语义模型和映射分别存放在 `subject/` 下；可选的 StarRocks 版本位于独立项目目录。构建上述虚构数据库后：
 
 ```sh
 dosi --version

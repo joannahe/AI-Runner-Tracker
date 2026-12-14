@@ -3253,10 +3253,7 @@ metrics:
     instructions: Include positive measured distances with consistent timing; never average segment paces directly.
       Return null for a zero denominator.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: 1000.0 * SUM(running_observation.pace_time_s) / NULLIF(SUM(running_observation.pace_distance_m),
-        0)
+    sql: 1000.0 * SUM(running_observation.pace_time_s) / NULLIF(SUM(running_observation.pace_distance_m), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","running","pace"],"unit":"s/km"}'
@@ -3266,10 +3263,7 @@ metrics:
     instructions: Use the same observations as measured pace. Faster speed and lower pace are the same evidence,
       not independent improvements.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: 3.6 * SUM(running_observation.pace_distance_m) / NULLIF(SUM(running_observation.pace_time_s),
-        0)
+    sql: 3.6 * SUM(running_observation.pace_distance_m) / NULLIF(SUM(running_observation.pace_time_s), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","running","speed"],"unit":"km/h"}'
@@ -3278,10 +3272,7 @@ metrics:
   ai_context:
     instructions: Filter pace, heart rate, and cadence independently; a mean heart rate is not time spent in a zone.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: SUM(running_observation.hr_weighted_sum_bpm_s) / NULLIF(SUM(running_observation.hr_weight_s),
-        0)
+    sql: SUM(running_observation.hr_weighted_sum_bpm_s) / NULLIF(SUM(running_observation.hr_weight_s), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","running","heart_rate"],"unit":"bpm"}'
@@ -3291,10 +3282,7 @@ metrics:
     instructions: Exclude missing or zero running cadence and non-running stroke rates. Higher cadence is not necessarily
       better.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: SUM(running_observation.cadence_weighted_sum_spm_s) / NULLIF(SUM(running_observation.cadence_weight_s),
-        0)
+    sql: SUM(running_observation.cadence_weighted_sum_spm_s) / NULLIF(SUM(running_observation.cadence_weight_s), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","running","cadence"],"unit":"spm"}'
@@ -3303,9 +3291,7 @@ metrics:
   ai_context:
     instructions: Missing hybrid distance can undercount volume; keep reference distance separate.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: SUM(running_observation.measured_distance_m) / 1000.0
+    sql: SUM(running_observation.measured_distance_m) / 1000.0
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","training","volume"],"unit":"km"}'
@@ -3372,10 +3358,7 @@ metrics:
   ai_context:
     instructions: Nominal one-kilometer legs are not measured distances. Keep reference and measured pace separate.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: SUM(running_rule_reference.duration_s) * 1000.0 / NULLIF(SUM(running_rule_reference.reference_distance_m),
-        0)
+    sql: SUM(running_rule_reference.duration_s) * 1000.0 / NULLIF(SUM(running_rule_reference.reference_distance_m), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","hyrox","pace"],"unit":"s/km"}'
@@ -3384,10 +3367,7 @@ metrics:
   ai_context:
     instructions: Group by race; a lower value means more even nominal legs, not necessarily lower true speed variation.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: 100.0 * STDDEV_POP(running_rule_reference.duration_s) / NULLIF(AVG(running_rule_reference.duration_s),
-        0)
+    sql: 100.0 * STDDEV_POP(running_rule_reference.duration_s) / NULLIF(AVG(running_rule_reference.duration_s), 0)
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","hyrox","uniformity"],"unit":"%"}'
@@ -3397,11 +3377,9 @@ metrics:
     instructions: Require all eight legs. Positive means a slower second half; venue and segment boundaries affect
       comparison.
   expression:
-    dialects:
-    - dialect: STARROCKS
-      expression: SUM(CASE WHEN running_rule_reference.run_index BETWEEN 5 AND 8 THEN running_rule_reference.duration_s
-        ELSE 0 END) / 4.0 - SUM(CASE WHEN running_rule_reference.run_index BETWEEN 1 AND 4 THEN running_rule_reference.duration_s
-        ELSE 0 END) / 4.0
+    sql: >-
+      SUM(CASE WHEN running_rule_reference.run_index BETWEEN 5 AND 8 THEN running_rule_reference.duration_s ELSE 0 END) / 4.0
+      - SUM(CASE WHEN running_rule_reference.run_index BETWEEN 1 AND 4 THEN running_rule_reference.duration_s ELSE 0 END) / 4.0
   custom_extensions:
   - vendor_name: DATUS
     data: '{"v":"1.12","subject_path":["fitness","hyrox","pace"],"unit":"s/km"}'
